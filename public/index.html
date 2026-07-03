@@ -1,133 +1,423 @@
-<!-- ==================================
-     public/index.html (Home Page)
-     ================================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="GSC 360 Logistics - End-to-end Warehousing & Fulfillment" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GSC 360 Logistics | Home</title>
+  <title>Thimar Foods — Authentic Middle Eastern Dips, Made Fresh</title>
+  <meta name="description" content="Thimar manufactures and packs premium hummus, baba ganoush, foul and Levantine dips in Egypt. ISO-certified, export-ready. Request a wholesale quote today." />
+  <link rel="icon" type="image/png" href="img/fav-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Open+Sans:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VVCB6GDSCW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-VVCB6GDSCW');
-  </script> 
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="main-header">
-    <div class="logo">
-      <img
-        src="images/gsclogo1.png"
-        alt="GSC 360 Logo"
-      />
-      <h1>GSC 360</h1>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="reserve.html">Reserve</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
+
+  <!-- Loader -->
+  <div id="loader" aria-hidden="true">
+    <img src="img/logo-w.png" alt="" class="loader-logo" />
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- WebGL background -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" data-scroll>
+      <img src="img/logo.png" alt="Thimar Foods" class="brand-logo brand-logo--dark" />
+      <img src="img/logo-w.png" alt="Thimar Foods" class="brand-logo brand-logo--light" />
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="#story" data-scroll>Our Story</a>
+      <a href="#products" data-scroll>Products</a>
+      <a href="#signature" data-scroll>The Signature</a>
+      <a href="#partner" data-scroll>Partner With Us</a>
+      <a href="#contact" data-scroll>Contact</a>
     </nav>
+    <div class="header-actions">
+      <a href="#partner" class="btn btn-green btn-small" data-scroll>Get a Quote</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section
-    class="hero"
-    style="
-      background-image: url('images/forklift.webp');
-    "
-  >
+  <main id="smooth-content">
 
-    <div class="hero-overlay">
-      <h2 class="hero-title">Seamless Logistics, Simplified Success.</h2>
-      <p class="hero-subtitle">
-        Ultra low-cost East Coast Storage, Fulfillment and eCommerce integration
-      </p>
-      <a href="reserve.html" class="cta-btn">Your Partner in Smart Logistics – Get Started!</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" id="heroVideo">
+          <source src="video/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-inner">
+        <p class="hero-kicker reveal">ثمار &nbsp;·&nbsp; Thimar Company for Food Manufacturing &amp; Packaging</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Authentic Middle</span></span>
+          <span class="line"><span>Eastern <em>Flavor.</em></span></span>
+          <span class="line"><span>Made&nbsp;Fresh.</span></span>
+        </h1>
+        <p class="hero-sub reveal">Premium hummus, baba ganoush, foul and Levantine dips — crafted in Egypt,
+          ISO-certified and export-ready for retail shelves and professional kitchens worldwide.</p>
+        <div class="hero-cta reveal">
+          <a href="#partner" class="btn btn-green" data-scroll>Request a Wholesale Quote</a>
+          <a href="#products" class="btn btn-ghost" data-scroll>Explore 17+ Products</a>
+        </div>
+      </div>
+
+      <div class="hero-floaters" aria-hidden="true">
+        <img src="img/products/hummus-original.webp" alt="" class="floater floater-1" data-depth="0.9" />
+        <img src="img/products/hummus-beetroot.webp" alt="" class="floater floater-2" data-depth="1.6" />
+        <img src="img/products/baba-ganoush.webp" alt="" class="floater floater-3" data-depth="1.2" />
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span></span>Scroll to taste</div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee marquee-a"><div class="marquee-track">
+        <span>Hummus Original</span><i>✦</i><span>بابا غنوج</span><i>✦</i><span>Muhammara</span><i>✦</i><span>Garlic Toum</span><i>✦</i><span>حمص بالبنجر</span><i>✦</i><span>Foul Tahini</span><i>✦</i><span>Bissarah</span><i>✦</i>
+        <span>Hummus Original</span><i>✦</i><span>بابا غنوج</span><i>✦</i><span>Muhammara</span><i>✦</i><span>Garlic Toum</span><i>✦</i><span>حمص بالبنجر</span><i>✦</i><span>Foul Tahini</span><i>✦</i><span>Bissarah</span><i>✦</i>
+      </div></div>
+      <div class="marquee marquee-b"><div class="marquee-track">
+        <span>Fresh Daily</span><i>✦</i><span>ISO 22000:2018</span><i>✦</i><span>ISO 9001:2015</span><i>✦</i><span>No Preservatives Added</span><i>✦</i><span>Vegan Friendly</span><i>✦</i><span>Gluten Free Recipes</span><i>✦</i>
+        <span>Fresh Daily</span><i>✦</i><span>ISO 22000:2018</span><i>✦</i><span>ISO 9001:2015</span><i>✦</i><span>No Preservatives Added</span><i>✦</i><span>Vegan Friendly</span><i>✦</i><span>Gluten Free Recipes</span><i>✦</i>
+      </div></div>
     </div>
-  </section>
 
-  <!-- QUICK STATS SECTION -->
-  <section class="stats-section">
-    <div class="stats-container">
-      <div class="stat-box">
-        <h3>1,000,000+</h3>
-        <p>More than SqFt</p>
+    <!-- ============ STORY ============ -->
+    <section class="story section" id="story">
+      <div class="section-head">
+        <p class="eyebrow">Our Story · قصتنا</p>
+        <h2 class="section-title">From the fields of Egypt<br /><em>to tables everywhere.</em></h2>
       </div>
-      <div class="stat-box">
-        <h3>158,750</h3>
-        <p>SqFt Currently Free</p>
+      <div class="story-grid">
+        <div class="story-copy">
+          <p class="lead">Thimar — Arabic for <strong>“fruits”</strong> — was born from a simple belief:
+            the region’s most loved recipes deserve world-class manufacturing.</p>
+          <p>From our facility in New Cairo’s industrial zone, we steam, stone-grind and cold-pack
+            authentic Middle Eastern and North African dips the same day our ingredients arrive.
+            No shortcuts, no artificial colors — just recipes perfected across generations,
+            produced to international food-safety standards.</p>
+          <ul class="story-points">
+            <li><img src="img/icon-1.webp" alt="" /><div><h4>Natural Ingredients</h4><p>Chickpeas, fava beans, tahini and olive oil — sourced at peak season.</p></div></li>
+            <li><img src="img/icon-2.webp" alt="" /><div><h4>Certified Facility</h4><p>ISO 9001:2015 &amp; ISO 22000:2018 certified manufacturing and packing.</p></div></li>
+            <li><img src="img/icon-3.webp" alt="" /><div><h4>Export Ready</h4><p>Retail, food-service and private-label formats from 250g to 4kg.</p></div></li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><strong data-count="17">0</strong><span>Products</span></div>
+            <div class="stat"><strong data-count="4">0</strong><span>Pack sizes</span></div>
+            <div class="stat"><strong data-count="2">0</strong><span>ISO certifications</span></div>
+            <div class="stat"><strong data-count="100">0</strong><span>% plant based</span></div>
+          </div>
+        </div>
+        <div class="story-visual">
+          <div class="tilt-frame" id="storyTilt">
+            <img src="img/about.webp" alt="Thimar hummus served with fresh vegetables" />
+            <div class="tilt-badge"><span>Since</span><strong>Day One,<br/>Fresh</strong></div>
+          </div>
+        </div>
       </div>
-      <div class="stat-box">
-        <h3>99.8%</h3>
-        <p>On-Time Rate</p>
+    </section>
+
+    <!-- ============ PRODUCTS (horizontal scroll) ============ -->
+    <section class="products" id="products">
+      <div class="products-pin" id="productsPin">
+        <div class="section-head section-head--light">
+          <p class="eyebrow">The Range · منتجاتنا</p>
+          <h2 class="section-title">A full mezze table,<br /><em>ready for your shelf.</em></h2>
+          <p class="drag-hint">Keep scrolling — the table keeps going →</p>
+        </div>
+        <div class="products-track" id="productsTrack">
+
+          <article class="product-card" data-product="Hummus Original">
+            <div class="card-media"><img src="img/products/hummus-original.webp" alt="Thimar Hummus Original tub" loading="lazy" /></div>
+            <span class="card-cat">Classic</span>
+            <h3>Hummus Original <span class="ar">حمص بالطحينة</span></h3>
+            <p>Silky chickpeas, stone-ground tahini, lemon and garlic. The benchmark.</p>
+            <div class="card-sizes"><span>250g</span><span>450g</span><span>1kg</span><span>4kg</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Spicy Hummus">
+            <div class="card-media"><img src="img/products/hummus-spicy.webp" alt="Thimar Spicy Hummus tub" loading="lazy" /></div>
+            <span class="card-cat">Classic</span>
+            <h3>Spicy Hummus <span class="ar">حمص بالشطة</span></h3>
+            <p>The classic, warmed up with chili and cayenne for a gentle kick.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Baba Ganoush">
+            <div class="card-media"><img src="img/products/baba-ganoush.webp" alt="Thimar Baba Ganoush tub" loading="lazy" /></div>
+            <span class="card-cat">Levantine</span>
+            <h3>Baba Ganoush <span class="ar">بابا غنوج</span></h3>
+            <p>Fire-roasted eggplant folded with tahini, garlic and lemon. Smoky and creamy.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Muhammara">
+            <div class="card-media"><img src="img/products/muhammara.webp" alt="Thimar Muhammara tub" loading="lazy" /></div>
+            <span class="card-cat">Levantine</span>
+            <h3>Muhammara <span class="ar">محمرة</span></h3>
+            <p>Roasted red pepper and walnut spread — sweet, smoky, gently spiced.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Garlic Sauce (Toum)">
+            <div class="card-media"><img src="img/products/garlic-sauce.webp" alt="Thimar Garlic Sauce tub" loading="lazy" /></div>
+            <span class="card-cat">Levantine</span>
+            <h3>Garlic Toum <span class="ar">ثومية</span></h3>
+            <p>Silky whipped garlic sauce — the grill house essential.</p>
+            <div class="card-sizes"><span>250g</span><span>450g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Foul Tahini">
+            <div class="card-media"><img src="img/products/foul-tahini.webp" alt="Thimar Foul Tahini tub" loading="lazy" /></div>
+            <span class="card-cat">North African</span>
+            <h3>Foul Tahini <span class="ar">فول محوج</span></h3>
+            <p>Slow-cooked fava beans elevated with tahini and fresh lemon.</p>
+            <div class="card-sizes"><span>250g</span><span>500g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Foul with Olive Oil">
+            <div class="card-media"><img src="img/products/foul-olive-oil.webp" alt="Thimar Foul with Olive Oil tub" loading="lazy" /></div>
+            <span class="card-cat">North African</span>
+            <h3>Foul Olive Oil <span class="ar">فول بزيت الزيتون</span></h3>
+            <p>Fava beans finished with extra-virgin olive oil.</p>
+            <div class="card-sizes"><span>250g</span><span>500g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Bissarah">
+            <div class="card-media"><img src="img/products/bissarah.webp" alt="Thimar Bissarah tub" loading="lazy" /></div>
+            <span class="card-cat">North African</span>
+            <h3>Bissarah <span class="ar">بصارة</span></h3>
+            <p>Egypt’s beloved green fava dip with parsley, garlic and cumin.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Hummus Beetroot">
+            <div class="card-media"><img src="img/products/hummus-beetroot.webp" alt="Thimar Hummus Beetroot tub" loading="lazy" /></div>
+            <span class="card-cat">Modern &amp; Fusion</span>
+            <h3>Hummus Beetroot <span class="ar">حمص بالبنجر</span></h3>
+            <p>Vibrant magenta hummus with roasted beetroot and an antioxidant boost.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Hummus Basil">
+            <div class="card-media"><img src="img/products/hummus-basil.webp" alt="Thimar Hummus Basil tub" loading="lazy" /></div>
+            <span class="card-cat">Modern &amp; Fusion</span>
+            <h3>Hummus Basil <span class="ar">حمص بالريحان</span></h3>
+            <p>Fresh basil, olive oil and pine nuts through creamy chickpeas.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Hummus Pomegranate">
+            <div class="card-media"><img src="img/products/hummus-pomegranate.webp" alt="Thimar Hummus Pomegranate tub" loading="lazy" /></div>
+            <span class="card-cat">Modern &amp; Fusion</span>
+            <h3>Hummus Pomegranate <span class="ar">حمص بدبس الرمان</span></h3>
+            <p>Tart pomegranate molasses meets creamy hummus and sweet shatta.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card" data-product="Tahini & Roasted Salads">
+            <div class="card-media"><img src="img/products/tahini-salad.webp" alt="Thimar Tahini Salad tub" loading="lazy" /></div>
+            <span class="card-cat">Modern &amp; Fusion</span>
+            <h3>Tahini &amp; Roasted Salads <span class="ar">صلصة الطحينة</span></h3>
+            <p>Crunchy vegetables and roasted roots in lemony tahini dressing.</p>
+            <div class="card-sizes"><span>250g</span></div>
+            <button class="btn btn-purple btn-small add-quote">Add to quote</button>
+          </article>
+
+          <article class="product-card product-card--cta">
+            <h3>+ 5 more recipes</h3>
+            <p>Spicy foul, lemon foul, linseed-oil foul, spicy toum, roasted salad — and seasonal specials.</p>
+            <a href="#partner" class="btn btn-green" data-scroll>Get the full catalogue</a>
+          </article>
+
+        </div>
       </div>
-      <div class="stat-box">
-        <h3>24/7</h3>
-        <p>Support & Security</p>
+    </section>
+
+    <!-- ============ SIGNATURE (3D spotlight) ============ -->
+    <section class="signature" id="signature">
+      <div class="signature-pin" id="signaturePin">
+        <div class="signature-copy">
+          <p class="eyebrow eyebrow--green">The Signature · 360°</p>
+          <h2 class="section-title section-title--light">Hummus Original,<br /><em>from every angle.</em></h2>
+          <div class="signature-steps">
+            <div class="sig-step is-active" data-step="0">
+              <h3>01 — Steamed, never boiled</h3>
+              <p>Chickpeas are pressure-steamed to keep their sweetness, then ground while still warm.</p>
+            </div>
+            <div class="sig-step" data-step="1">
+              <h3>02 — Stone-ground tahini</h3>
+              <p>Single-origin sesame, roasted and stone-milled for a naturally silky texture.</p>
+            </div>
+            <div class="sig-step" data-step="2">
+              <h3>03 — Sealed the same day</h3>
+              <p>Cold-packed and sealed within hours — 250g to 4kg food-service tubs.</p>
+            </div>
+          </div>
+          <a href="#partner" class="btn btn-green" data-scroll>Stock the Signature</a>
+        </div>
+        <div class="signature-stage" aria-hidden="true"><!-- WebGL tub renders here --></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SERVICES PREVIEW -->
-  <section class="services-preview">
-    <h2>Core Services at a Glance</h2>
-    <div class="service-cards">
-      <article class="service-card">
-        <h3>Warehousing & Fulfillment</h3>
-        <p>
-          Smart storage solutions, climate control, and expert pick/pack. Let us handle every order—from inbound to outbound.
-        </p>
-      </article>
-      <article class="service-card">
-        <h3>Freight Management</h3>
-        <p>
-          From port or airport to our facility—enjoy smooth inbound logistics and ongoing storage solutions for cost efficiency.
-        </p>
-      </article>
-      <article class="service-card">
-        <h3>White-Glove Handling</h3>
-        <p>
-          Delicate or high-value goods? We provide specialized care—perfect for electronics, medical devices, or luxury items.
-        </p>
-      </article>
-      <article class="service-card">
-        <h3>Consulting & Optimization</h3>
-        <p>
-          We don’t just store your products—we optimize your supply chain end to end, cutting costs and lead times.
-        </p>
-      </article>
-    </div>
-    <a href="services.html" class="cta-btn cta-btn-secondary">Explore All Services</a>
-  </section>
+    <!-- ============ CRAFT VIDEO BAND ============ -->
+    <section class="craft" id="craft">
+      <video autoplay muted loop playsinline preload="metadata" poster="img/story-poster.jpg" class="craft-video" id="craftVideo">
+        <source src="video/story.mp4" type="video/mp4" />
+      </video>
+      <div class="craft-overlay"></div>
+      <div class="craft-inner">
+        <p class="eyebrow eyebrow--green">Quality you can audit</p>
+        <h2 class="section-title section-title--light">Craft at industrial scale.</h2>
+        <div class="craft-badges">
+          <div class="badge"><strong>ISO 9001:2015</strong><span>Quality management</span></div>
+          <div class="badge"><strong>ISO 22000:2018</strong><span>Food safety management</span></div>
+          <div class="badge"><strong>NFSA · GC536</strong><span>Registered with Egypt’s National Food Safety Authority</span></div>
+          <div class="badge"><strong>Cold chain</strong><span>2–5°C from line to shelf</span></div>
+        </div>
+      </div>
+    </section>
 
-  <!-- (REMOVED INTEGRATIONS & SUSTAINABILITY SECTION) -->
+    <!-- ============ PARTNER / SALES ============ -->
+    <section class="partner section" id="partner">
+      <div class="section-head">
+        <p class="eyebrow">Partner With Us · للتجار والموزعين</p>
+        <h2 class="section-title">Put Thimar on your shelf.<br /><em>We make it easy.</em></h2>
+      </div>
 
-  <!-- (REMOVED TESTIMONIALS SECTION) -->
+      <div class="partner-grid">
+        <div class="channel-cards">
+          <div class="channel-card">
+            <span class="channel-num">01</span>
+            <h3>Retail &amp; Supermarkets</h3>
+            <p>Shelf-ready 250g and 450g tubs with strong margins, long chilled shelf life and bilingual packaging.</p>
+            <ul><li>Planogram &amp; merchandising support</li><li>Launch promotions &amp; tasting days</li><li>Reliable weekly delivery</li></ul>
+          </div>
+          <div class="channel-card">
+            <span class="channel-num">02</span>
+            <h3>HoReCa &amp; Catering</h3>
+            <p>1kg and 4kg food-service formats for hotels, restaurants and caterers — consistent taste, zero prep.</p>
+            <ul><li>Chef sampling program</li><li>Volume pricing tiers</li><li>Custom recipes on request</li></ul>
+          </div>
+          <div class="channel-card">
+            <span class="channel-num">03</span>
+            <h3>Export &amp; Private Label</h3>
+            <p>ISO-certified production with full documentation for export markets, plus private-label manufacturing.</p>
+            <ul><li>Export documentation handled</li><li>Your brand, our recipes</li><li>MOQ-friendly pilot runs</li></ul>
+          </div>
+        </div>
 
-  <!-- CTA SECTION -->
-  <section class="cta-section">
-    <h2>Ready to Transform Your Supply Chain?</h2>
-    <p>Contact us to discuss a custom solution for your logistics and warehousing needs.</p>
-    <a href="contact.html" class="cta-btn">Get a Free Consultation</a>
-  </section>
+        <form class="quote-form panel" id="quoteForm" novalidate>
+          <h3>Request a wholesale quote</h3>
+          <p class="form-sub">Tell us about your business — we reply within one working day.</p>
+          <div class="form-row">
+            <label>Name*<input type="text" name="name" required autocomplete="name" /></label>
+            <label>Company*<input type="text" name="company" required autocomplete="organization" /></label>
+          </div>
+          <div class="form-row">
+            <label>Email*<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel" /></label>
+          </div>
+          <div class="form-row">
+            <label>Channel
+              <select name="channel">
+                <option>Retail / Supermarket</option>
+                <option>HoReCa / Catering</option>
+                <option>Distributor / Wholesale</option>
+                <option>Export / Private label</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Products of interest<input type="text" name="products" id="quoteProducts" placeholder="e.g. Hummus Original, Toum" /></label>
+          </div>
+          <label>Message<textarea name="message" rows="3" placeholder="Volumes, market, timeline…"></textarea></label>
+          <button type="submit" class="btn btn-green btn-block">Send quote request</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="main-footer">
-    <p>© 2025 GSC 360 Logistics. All rights reserved.</p>
-  </footer>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <div class="section-head">
+        <p class="eyebrow">Contact · تواصل معنا</p>
+        <h2 class="section-title">Talk to a human,<br /><em>not a call center.</em></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <a class="contact-line" href="mailto:info@Thimar-foods.com">
+            <span class="ci-label">Email</span><strong>info@Thimar-foods.com</strong>
+          </a>
+          <a class="contact-line" href="https://www.google.com/maps/place/Thimar+company+for+food+manufacturing+and+packaging/@29.9741062,31.4997175,19z" target="_blank" rel="noopener">
+            <span class="ci-label">Factory</span><strong>3rd Industrial Zone, New Cairo, Egypt</strong>
+          </a>
+          <div class="contact-line">
+            <span class="ci-label">Follow</span>
+            <span class="socials">
+              <a href="https://www.facebook.com/thimarfoods1" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+              <a href="https://www.instagram.com/thimarfoods" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+              <a href="https://eg.linkedin.com/company/thimarfoods" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+            </span>
+          </div>
+          <div class="map-wrap">
+            <iframe title="Thimar Foods on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=29.9741062,31.4997175&z=15&output=embed"></iframe>
+          </div>
+        </div>
+        <form class="contact-form panel" id="contactForm" novalidate>
+          <h3>Send us a message</h3>
+          <div class="form-row">
+            <label>Name*<input type="text" name="name" required autocomplete="name" /></label>
+            <label>Email*<input type="email" name="email" required autocomplete="email" /></label>
+          </div>
+          <label>Message*<textarea name="message" rows="5" required placeholder="How can we help?"></textarea></label>
+          <button type="submit" class="btn btn-purple btn-block">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
 
-  <script src="js/main.js"></script>
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img src="img/logo-w.png" alt="Thimar Foods" class="footer-logo" />
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#story" data-scroll>Our Story</a>
+          <a href="#products" data-scroll>Products</a>
+          <a href="#partner" data-scroll>Partner With Us</a>
+          <a href="#contact" data-scroll>Contact</a>
+        </nav>
+        <p class="footer-note">© <span id="year"></span> Thimar Company for Food Manufacturing &amp; Packaging — New Cairo, Egypt.<br/>ثمار لتصنيع وتعبئة المنتجات الغذائية</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Sticky mobile CTA -->
+  <a href="#partner" class="sticky-cta" data-scroll id="stickyCta">Get a Quote</a>
+
+  <script src="lib/gsap.min.js"></script>
+  <script src="lib/ScrollTrigger.min.js"></script>
+  <script src="lib/ScrollToPlugin.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+  <script type="module" src="js/scene.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
-

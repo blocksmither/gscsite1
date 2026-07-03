@@ -1,15 +1,10 @@
 /* ==================================
-   server.js
+   server.js — Thimar Foods website
    ================================== */
 const express = require("express");
 const path = require("path");
 const bodyParser = require("body-parser");
 const nodemailer = require("nodemailer");
-
-// OPTIONAL: If you plan to integrate Stripe for subscriptions/payment
-// Replace with your actual secret key if you want real billing
-const Stripe = require("stripe");
-const stripe = Stripe("YOUR_STRIPE_SECRET_KEY_HERE");
 
 const app = express();
 
@@ -19,95 +14,48 @@ app.use(bodyParser.json());
 // Serve static files from /public
 app.use(express.static(path.join(__dirname, "public")));
 
-
 // Home route
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-// Placeholder route for e-sign contract
-app.post("/sign-contract", (req, res) => {
-  try {
-    // In real usage, integrate DocuSign/HelloSign
-    const { customerName, companyName, email, spaceRequested } = req.body;
-    return res
-      .status(200)
-      .json({ message: "Contract signed (placeholder). Proceed to subscription." });
-  } catch (error) {
-    console.error("Sign-contract error:", error);
-    return res.status(500).json({ error: "Error signing contract." });
-  }
-});
-
-// Placeholder route for Stripe subscription
-app.post("/create-subscription", async (req, res) => {
-  try {
-    const { paymentMethodId } = req.body;
-
-    // Create a customer
-    const customer = await stripe.customers.create({
-      payment_method: paymentMethodId,
-      email: "customer@example.com", // replace with user data
-      invoice_settings: { default_payment_method: paymentMethodId },
-    });
-
-    // Create subscription with your actual Price ID
-    const subscription = await stripe.subscriptions.create({
-      customer: customer.id,
-      items: [{ price: "price_XXXXXXXXXXXX" }], // e.g., $100/month plan
-      expand: ["latest_invoice.payment_intent"],
-    });
-
-    return res.status(200).json({
-      subscriptionId: subscription.id,
-      status: subscription.status,
-    });
-  } catch (error) {
-    console.error("Create-subscription error:", error);
-    return res.status(500).json({ error: error.message });
-
-  }
-
-});
-
-
-// 1) Create transporter for localhost Postfix
+// Local Postfix transport
 const transporter = nodemailer.createTransport({
   host: "localhost",
   port: 25,
-  secure: false, // no TLS if using port 25
-    tls: {
-        rejectUnauthorized: false,
-    },
-  // If your Postfix doesn't require auth for local connections, omit user/pass
-  // If it does, specify:
-  // auth: {
-  //   user: "yourLocalUsername",
-  //   pass: "yourLocalPassword"
-  // }
+  secure: false,
+  tls: { rejectUnauthorized: false },
 });
 
-// 2) A route to handle contact form submissions
+const MAIL_FROM = process.env.MAIL_FROM || '"Thimar Foods Website" <noreply@gscwarehousing.com>';
+const MAIL_TO = process.env.MAIL_TO || "carson.smith@gscwarehousing.com";
+
+// Contact + wholesale quote submissions
 app.post("/send-email", async (req, res) => {
   try {
-    const { name, email, message, company, space } = req.body;
+    const { formType, name, email, message, company, phone, channel, products } = req.body;
 
-    // Construct a dynamic email body
-    let emailBody = `Name: ${name}\nEmail: ${email}\n`;
+    if (!name || !email) {
+      return res.status(400).json({ error: "Name and email are required." });
+    }
 
-    if (company) emailBody += `Company: ${company}\n`;
-    if (space) emailBody += `Space Requested: ${space} sq ft\n`;
-    if (message) emailBody += `Message: ${message}`;
+    const isQuote = formType === "quote";
+    const lines = [`Name: ${name}`, `Email: ${email}`];
+    if (company) lines.push(`Company: ${company}`);
+    if (phone) lines.push(`Phone / WhatsApp: ${phone}`);
+    if (channel) lines.push(`Channel: ${channel}`);
+    if (products) lines.push(`Products of interest: ${products}`);
+    if (message) lines.push(`Message: ${message}`);
 
-    const mailOptions = {
-      from: `"GSC 360 Logistics" <noreply@gscwarehousing.com>`,
-      to: "carson.smith@gscwarehousing.com",
-      subject: "New Form Submission",
-      text: emailBody,
-    };
-
-    // Send mail
-    await transporter.sendMail(mailOptions);
+    await transporter.sendMail({
+      from: MAIL_FROM,
+      to: MAIL_TO,
+      replyTo: email,
+      subject: isQuote
+        ? `Thimar — wholesale quote request from ${name}`
+        : `Thimar — contact message from ${name}`,
+      text: lines.join("\n"),
+    });
 
     return res.status(200).json({ message: "Email sent successfully!" });
   } catch (error) {
@@ -116,16 +64,13 @@ app.post("/send-email", async (req, res) => {
   }
 });
 
-// Catch-all 404
+// Catch-all 404 → home (single-page site)
 app.use((req, res) => {
-  res.status(404).send("Page Not Found");
-})
-;
+  res.status(404).sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 // Start server
 const PORT = process.env.PORT || 3000;
-
 app.listen(PORT, () => {
-  console.log(`GSC 360 website running on port ${PORT}`);
+  console.log(`Thimar Foods website running on port ${PORT}`);
 });
-

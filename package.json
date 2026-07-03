@@ -1,7 +1,7 @@
 {
-  "name": "gsc-360-website",
+  "name": "thimar-foods-website",
   "version": "1.0.0",
-  "description": "GSC 360 Logistics: End-to-end warehousing & logistics site, inspired by major 3PLs.",
+  "description": "Thimar Foods — immersive 3D scroll website for the Middle Eastern dips manufacturer.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
